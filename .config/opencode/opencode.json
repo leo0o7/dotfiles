@@ -17,20 +17,25 @@
             "textVerbosity": "low",
             "reasoningSummary": "auto"
           }
+        },
+        "gpt-5.6-luna": {
+          "options": {
+            "reasoningEffort": "max"
+          }
         }
       }
     }
   },
   "agent": {
     "build": {
-      "model": "openai/gpt-5.5",
-      "variant": "medium",
+      "model": "openai/gpt-5.6-luna",
+      "variant": "max",
       "options": {},
       "permission": {}
     },
     "plan": {
-      "model": "openai/gpt-5.5",
-      "variant": "medium",
+      "model": "openai/gpt-5.6-luna",
+      "variant": "max",
       "options": {},
       "permission": {}
     }
@@ -46,7 +51,6 @@
       "command": ["npx", "-y", "chrome-devtools-mcp@latest"]
     }
   },
-  "model": "openai/gpt-5.4",
+  "model": "openai/gpt-5.6-luna",
   "plugin": ["@whisperopencode/push"]
 }
-
