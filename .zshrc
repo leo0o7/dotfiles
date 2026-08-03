@@ -72,6 +72,12 @@ LUAROCKS_VERSION="3.11.0_5.1"
 eval "$($HOME/.luaver/luarocks/$LUAROCKS_VERSION/bin/luarocks path --bin)"
 
 # imagemagick
+if command -v brew >/dev/null 2>&1; then
+  IMAGEMAGICK_FULL_BIN="$(brew --prefix)/opt/imagemagick-full/bin"
+  if [ -d "$IMAGEMAGICK_FULL_BIN" ]; then
+    export PATH="$IMAGEMAGICK_FULL_BIN:$PATH"
+  fi
+fi
 export DYLD_FALLBACK_LIBRARY_PATH="$(brew --prefix)/lib:$DYLD_FALLBACK_LIBRARY_PATH"
 
 export PATH="$PATH:/usr/local/texlive/2024basic/bin/universal-darwin"
