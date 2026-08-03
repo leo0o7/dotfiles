@@ -52,5 +52,12 @@
     }
   },
   "model": "openai/gpt-5.6-luna",
-  "plugin": ["@whisperopencode/push"]
+  "plugin": ["@whisperopencode/push", "opencode-goal-plugin"],
+  "command": {
+    "goal": {
+      "description": "Set a session-scoped goal and auto-continue until complete.",
+      "template": "$ARGUMENTS",
+      "agent": "build"
+    }
+  }
 }
