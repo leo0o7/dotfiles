@@ -32,6 +32,7 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export LC_ALL=en_US.UTF-8
 
 # aliases
+alias cat='bat'
 alias ll='eza --color=always --long --git --no-filesize --icons=always --no-time --no-user --no-permissions'
 alias ls='eza --color=always --long --git --icons=always --no-time --no-user'
 alias fv='fd --type f --hidden --exclude .git | fzf-tmux -p --reverse | xargs nvim'
