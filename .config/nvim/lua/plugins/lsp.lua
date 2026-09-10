@@ -124,6 +124,7 @@ return {
 						},
 					},
 				},
+				racket_langserver = { mason = false },
 				tinymist = {
 					keys = {
 						{

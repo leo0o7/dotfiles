@@ -30,6 +30,7 @@ return {
 				"markdown_inline",
 				"printf",
 				"python",
+				"racket",
 				"query",
 				"regex",
 				"toml",
