@@ -52,5 +52,5 @@ yabai -m signal --add event=window_created app="Zathura" action="sleep 0.2; yaba
 yabai -m rule --add app="^zathura$" manage=on
 yabai -m signal --add event=window_created app="^zathura$" action="sleep 0.2; yabai -m window --toggle zoom-fullscreen; yabai -m window --toggle zoom-fullscreen"
 
-# jankyborders
-borders &
+# jankyborders: run via the config script, which starts borders with default appearance
+bash ~/.config/borders/bordersrc &
