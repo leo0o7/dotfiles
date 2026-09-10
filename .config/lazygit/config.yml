@@ -28,7 +28,7 @@ gui:
     defaultFgColor:
       - "#e0def4"
 git:
-  pagers:
+  diffRenderers:
     - colorArg: always
-      pager: delta --paging=never --features="mellow-barbet" --syntax-theme="rose-pine"
+      command: delta --paging=never --features="mellow-barbet" --syntax-theme="rose-pine"
       useConfig: false
