@@ -85,7 +85,29 @@ return {
 			---@type lspconfig.options
 			servers = {
 				bashls = { filetypes = { "sh", "zsh" } },
-				clangd = {},
+				clangd = {
+					cmd = {
+						"clangd",
+						"--query-driver="
+							.. vim.fn.expand("~")
+							.. "/Library/Arduino15/packages/**/bin/*-g++,"
+							.. vim.fn.expand("~")
+							.. "/Library/Arduino15/packages/**/bin/*-gcc",
+					},
+					root_markers = {
+						"sketch.yaml",
+						".clangd",
+						".clang-tidy",
+						".clang-format",
+						"compile_commands.json",
+						"compile_flags.txt",
+						"configure.ac",
+						"Makefile",
+						"meson.build",
+						"build.ninja",
+						".git",
+					},
+				},
 				jdtls = {},
 				cssls = {},
 				ltex_plus = {

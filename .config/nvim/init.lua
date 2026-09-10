@@ -1,5 +1,6 @@
 -- force set language to english
 -- vim.api.nvim_exec("language en_US", true)
+vim.filetype.add({ extension = { ino = "cpp" } })
 require("config.lazy")
 
 -- HACK: LazyVim's FileType autocmd for treesitter folding is
