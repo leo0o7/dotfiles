@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+script_dir=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+cache_dir="$HOME/.cache/karabiner"
+helper="$cache_dir/type-lambda"
+if [ ! -x "$helper" ] || [ "$script_dir/type-lambda.m" -nt "$helper" ]; then
+    mkdir -p "$cache_dir"
+    temporary=$(mktemp "$cache_dir/type-lambda.XXXXXX")
+    trap 'rm -f "$temporary"' EXIT
+    /usr/bin/clang -O2 -Wall -Wextra -fobjc-arc -framework AppKit -framework ApplicationServices -framework Carbon \
+        "$script_dir/type-lambda.m" -o "$temporary"
+    mv -f "$temporary" "$helper"
+fi
+nohup "$helper" >/dev/null 2>&1 </dev/null &

@@ -4,6 +4,30 @@
             "complex_modifications": {
                 "rules": [
                     {
+                        "description": "Control+. to λ (lambda)",
+                        "manipulators": [
+                            {
+                                "type": "basic",
+                                "from": {
+                                    "key_code": "period",
+                                    "modifiers": {
+                                        "mandatory": [
+                                            "control"
+                                        ],
+                                        "optional": [
+                                            "caps_lock"
+                                        ]
+                                    }
+                                },
+                                "to_after_key_up": [
+                                    {
+                                        "shell_command": "\"$HOME/.config/karabiner/scripts/type-lambda\""
+                                    }
+                                ]
+                            }
+                        ]
+                    },
+                    {
                         "description": "Change caps_lock-[ to escape except in WezTerm",
                         "enabled": false,
                         "manipulators": [
